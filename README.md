@@ -20,6 +20,22 @@ The objective is to identify and analyze:
 
 ---
 
+## Status
+
+Current Status: Active Development
+
+Repository Features:
+
+- Relative path configuration
+- Portable repository structure
+- Alberta AVI integration
+- WMU and PLUZ boundaries
+- AltaLIS terrain analysis
+- NRCan HRDEM terrain analysis
+- Habitat suitability workflows
+
+---
+
 # Repository Structure
 
 ```text
@@ -67,6 +83,49 @@ Alberta-Map
 The project is configured to use relative paths and can be moved without requiring datasource repairs provided the repository structure remains intact.
 
 ---
+
+# Getting started
+## Download Required Data
+
+Source datasets are intentionally excluded from Git due to size.
+
+Required datasets:
+
+- AlbertaVegetationInventoryCrown.gdb
+- 25m_Raster.gdb
+- AB_PLUZ.geojson
+- wildlife WMUs
+- HRDEM DTM tiles
+
+Place datasets in:
+
+data/
++-- avi
++-- boundaries
++-- dem
+
+## Repository Contents
+
+Large GIS datasets are intentionally excluded from this repository to keep Git history manageable.
+
+The repository contains:
+
+- QGIS project configuration
+- Documentation
+- Layer definitions
+- Symbology
+- Processing workflows
+
+The repository does not contain:
+
+- AVI source geodatabases
+- AltaLIS DEM datasets
+- HRDEM DTM tiles
+- Generated hillshades
+- Generated contour products
+
+These datasets must be downloaded separately and placed in the expected folder structure.
+
 
 # Data Sources
 
