@@ -85,9 +85,9 @@ The project is configured to use relative paths and can be moved without requiri
 ---
 
 # Getting started
-## Download Required Data
+## Required Local Datasets
 
-Source datasets are intentionally excluded from Git due to size.
+The following datasets are not stored in GitHub because of size constraints.
 
 Required datasets:
 
@@ -95,14 +95,35 @@ Required datasets:
 - 25m_Raster.gdb
 - AB_PLUZ.geojson
 - wildlife WMUs
-- HRDEM DTM tiles
 
-Place datasets in:
+After cloning the repository, place these datasets into:
 
 data/
-+-- avi
-+-- boundaries
-+-- dem
++-- avi/
++-- boundaries/
++-- dem/
+
+
+## Data Storage
+
+Large GIS datasets are not stored in GitHub.
+
+Authoritative data is stored in OneDrive:
+
+- AlbertaVegetationInventoryCrown.gdb
+- 25m_Raster.gdb
+- AB_PLUZ.geojson
+- wildlife WMUs
+- HRDEM source datasets
+
+After cloning the repository:
+
+1. Download or sync the GIS data from OneDrive.
+2. Place data into the expected directory structure.
+3. Open `project/Alberta Map.qgz`.
+
+If relative paths are preserved, the project should load without datasource repair.
+
 
 ## Repository Contents
 
