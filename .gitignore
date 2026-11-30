@@ -1,0 +1,29 @@
+# QGIS temporary files
+*.qgs~
+*.qgd
+
+# Raster pyramids and aux files
+*.ovr
+*.aux.xml
+
+# Logs
+*.log
+
+# GIS source data
+data/avi/**
+data/dem/**
+data/boundaries/**
+
+# Observation data (optional)
+data/observations/**
+
+# Index downloads
+data/indexes/**
+
+# Generated caches
+*.tmp
+*.cache
+
+# Windows
+Thumbs.db
+Desktop.ini
