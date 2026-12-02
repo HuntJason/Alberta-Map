@@ -236,3 +236,86 @@ In particular, the supplied files do not include:
 
 The absence of records for these species/year combinations should therefore not be interpreted as zero harvest. They represent gaps in the supplied source reports.
 
+# Alberta Hunter Harvest Trends: Methodology (2021–2025)
+
+## Data source and scope
+
+- **Source workbook:** `Alberta_Harvest_Statistics_Complete_Updated.xlsx`, containing 4,764 extracted source records (including 2020).
+- **Analysis period:** 2021–2025 inclusive.
+- **Species:** Black Bear, Elk, Moose, Mule Deer, and White-tailed Deer.
+- **Row grain:** one record per `Species` and exact `WMU` identifier.
+- **Original PDF catalogue:** [Government of Alberta Open Government, hunter harvest publications](https://open.alberta.ca/publications?q=hunter+harvest&sort=score+desc).
+
+## Fields
+
+| Field | Definition |
+|---|---|
+| `Species` | Species in the source harvest report. |
+| `WMU` | Wildlife Management Unit identifier, including combined WMUs as published. |
+| `Harvest2021` through `Harvest2025` | Published estimated total harvest for that year. |
+| `AverageHarvest` | Arithmetic mean of the available annual harvest values for 2021–2025. |
+| `RelativeAnnualHarvestTrendPct` | Annual linear-regression slope of harvest, divided by `AverageHarvest`. |
+| `SuccessRate2021` through `SuccessRate2025` | Published estimated hunter success percentages, stored as numeric Excel percentages. |
+| `AverageSuccessRate` | Arithmetic mean of available annual success rates for 2021–2025. |
+| `RelativeAnnualSuccessTrendPct` | Annual linear-regression slope of success rate, divided by `AverageSuccessRate`. |
+
+## Excel formulas
+
+For the first data row (row 2):
+
+**Average annual harvest**
+
+```excel
+=AVERAGE(C2:G2)
+```
+
+**Relative annual harvest trend**
+
+```excel
+=IFERROR(SLOPE(C2:G2,{2021,2022,2023,2024,2025})/H2,"")
+```
+
+**Average hunter success rate**
+
+```excel
+=AVERAGE(J2:N2)
+```
+
+**Relative annual success-rate trend**
+
+```excel
+=IFERROR(SLOPE(J2:N2,{2021,2022,2023,2024,2025})/O2,"")
+```
+
+Both trend fields are formatted as percentages. Positive values indicate an increasing fitted trend; negative values indicate a decreasing fitted trend.
+
+## How to interpret the relative annual trend
+
+`SLOPE` returns the **fitted absolute change per year**, not a percentage. The relative annual trend expresses that change as a fraction of the corresponding five-year average:
+
+```text
+RelativeAnnualHarvestTrendPct = annual harvest regression slope / AverageHarvest
+RelativeAnnualSuccessTrendPct = annual success-rate regression slope / AverageSuccessRate
+```
+
+**Example: a `RelativeAnnualHarvestTrendPct` of `+10%` explicitly means the annual regression slope equals approximately 10% of the average annual harvest.** For example, if `AverageHarvest = 500` animals and the regression slope is `+50` animals/year, then `50 / 500 = +10%` per year. This is an *illustration of what a 10% result means*, **not a claim that every WMU has a 10% trend**.
+
+Likewise, a success-rate trend of `+10%` means that the fitted annual change in success rate is 10% of the **average success rate**. It does **not** mean a 10-percentage-point increase each year. For example, if average success is `40%`, a `+10%` relative annual trend corresponds to a fitted increase of `4 percentage points/year`.
+
+This is a regression-based annual change relative to the period mean, **not a compounded annual growth rate (CAGR)** or a comparison of just 2021 versus 2025.
+
+## Missing values and quality rules
+
+- Missing Species–WMU–year observations are **blank**, not zero.
+- An explicitly reported zero harvest or `0%` success rate remains zero.
+- `AVERAGE` ignores blank cells and includes genuine zeros.
+- The trend is blank when fewer than two annual observations are available or when the applicable average is zero.
+- WMU combinations (for example `116/118/119`) remain grouped; do not split them or sum overlapping combined and individual WMU records as independent harvest estimates.
+- `Harvest` is based on the published `Total` field and is not recomputed from Male + Female + Young.
+- The annual regression uses the actual calendar years `2021, 2022, 2023, 2024, 2025` as the x-values.
+
+## Workbook structure
+
+- **Harvest Trends:** 840 distinct Species–WMU rows, with annual data, averages, and relative annual trends.
+- **Coverage:** counts of source WMU records by species and year.
+- **Methodology:** documented in this Markdown file instead of a workbook worksheet.
