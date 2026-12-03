@@ -14,6 +14,9 @@ data/avi/**
 data/dem/**
 data/boundaries/**
 
+!data/boundaries/AlbertaHuntingMap.ca/
+!data/boundaries/AlbertaHuntingMap.ca/*.geojson
+
 # Observation data (optional)
 data/observations/**
 
